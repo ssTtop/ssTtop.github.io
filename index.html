@@ -128,14 +128,11 @@
     .skills dd { margin-bottom: 10px; }
     header.hero { padding: 48px 0 32px; }
   }
-    .qa-media .qa-sub { margin: 0 0 18px; color: #a9b4cc; font-size: 14px; }
-    .qa-steps { list-style: none; margin: 0; padding: 0; counter-reset: qa; display: grid; gap: 16px; }
-    .qa-steps li { counter-increment: qa; position: relative; margin: 0; padding-left: 44px; color: #c9d2e6; font-size: 14.5px; line-height: 1.5; }
-    .qa-steps li::before { content: counter(qa); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: #2f5bea; color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
-    .qa-steps b { display: block; color: #fff; font-size: 16px; }
-    .qa-steps .ok, .qa-steps .no { display: inline-block; padding: 1px 9px; border-radius: 99px; font-weight: 600; font-size: 13px; white-space: nowrap; }
-    .qa-steps .ok { background: #12402c; color: #7ee2ae; }
-    .qa-steps .no { background: #4a1d26; color: #ffa3b1; }
+    .qa-media .qa-sub { margin: 14px 0 0; color: #a9b4cc; font-size: 13px; }
+    .project .qa-media img { height: auto; border-radius: 8px; margin: 8px 0 16px; }
+    .qa-steps { list-style: none; margin: 0; padding: 0; counter-reset: qa; display: grid; gap: 9px; }
+    .qa-steps li { counter-increment: qa; position: relative; margin: 0; padding-left: 36px; color: #dbe3f5; font-size: 15px; line-height: 1.5; }
+    .qa-steps li::before { content: counter(qa); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: #2f5bea; color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
 </style>
 </head>
 <body>
@@ -212,14 +209,15 @@
     <!-- QA -->
     <article class="card project">
       <div class="media qa-media">
-        <p class="qa-title">How I test one button</p>
-        <p class="qa-sub">Example: a button that imports an Excel file</p>
+        <p class="qa-title">What I checked on this page</p>
+        <img src="assets/qa-screen.jpg" alt="A page of the system I tested, with all text blurred and four numbered points" loading="lazy">
         <ol class="qa-steps">
-          <li><b>Use it the right way</b>I choose an Excel file. The data should appear.</li>
-          <li><b>Use it the wrong way</b>I choose a PDF instead. The system should say no and explain why.</li>
-          <li><b>Compare</b>Did it do what it should? <span class="ok">Yes = Pass</span> <span class="no">No = Fail</span></li>
-          <li><b>Report and test again</b>If it fails, I show the developer how to repeat the problem, then check the fix.</li>
+          <li>Do only the right people see this menu?</li>
+          <li>Is the data the same from typing, the API and the database?</li>
+          <li>Is the total correct?</li>
+          <li>What happens if a required box is left empty?</li>
         </ol>
+        <p class="qa-sub">Text is blurred because the system belongs to a client.</p>
       </div>
       <div class="body">
         <span class="kicker">Software QA · Internship</span>

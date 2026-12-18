@@ -212,35 +212,30 @@
     <!-- QA -->
     <article class="card project">
       <div class="media qa-media">
-        <div class="bar">
-          <span class="pill ci">39 test cases</span>
-          <span class="pill pass">27 passed</span>
-          <span class="pill fail">12 failed · 10 bugs reported</span>
-        </div>
-        <p class="qa-title">One test, from start to finish</p>
+        <p class="qa-title">How I write a test case</p>
         <table>
-          <tr><td>Question</td><td>What if a customer checks out with an empty cart?</td></tr>
-          <tr><td>Expected</td><td>The shop stops them</td></tr>
-          <tr><td>Actual</td><td>“Thank you for your order!” for $0.00</td></tr>
-          <tr><td>Result</td><td><b class="sev">Failed</b>, so I reported a bug with the steps, a screenshot and why it matters</td></tr>
+          <tr><td>Test case</td><td>Importing a file that is not Excel is refused</td></tr>
+          <tr><td>Before</td><td>Logged in, on the import window</td></tr>
+          <tr><td>Steps</td><td>1. Click Import<br>2. Choose a PDF file<br>3. Click Confirm</td></tr>
+          <tr><td>Expected</td><td>The file is refused, a message says only .xlsx is allowed, and no record is created</td></tr>
+          <tr><td>Priority</td><td>High · Negative case</td></tr>
+          <tr><td>Result</td><td>Pass or Fail, with a screenshot</td></tr>
         </table>
       </div>
       <div class="body">
-        <span class="kicker">Software QA</span>
-        <h3>QA Testing Portfolio</h3>
-        <p>I tested a practice online shop and a hotel booking system to find problems before
-          users do, in four ways:</p>
+        <span class="kicker">Software QA · Internship</span>
+        <h3>My QA Testing Work</h3>
+        <p>What I tested as a QA intern, and how. The system let companies send in records and
+          officers approve them, on web and mobile.</p>
         <ul>
-          <li><b>Functional:</b> click through each feature like a customer</li>
-          <li><b>End-to-end:</b> do a whole purchase, from login to order</li>
-          <li><b>API:</b> send good and bad data straight to the system</li>
-          <li><b>Unit:</b> check one small piece of code alone</li>
+          <li><b>What:</b> login and permissions, approvals, Excel import, APIs, calculations, reports, mobile</li>
+          <li><b>How:</b> understand the flow, write test cases, run them on dev and UAT, report issues, test again</li>
+          <li><b>Kinds:</b> function, functional, API, integration and end-to-end</li>
         </ul>
-        <div class="stack"><span>Playwright</span><span>Postman</span><span>pytest</span><span>GitHub Actions</span></div>
+        <div class="stack"><span>Postman</span><span>Swagger</span><span>Google Sheets</span><span>DevTools</span></div>
         <div class="links">
-          <a href="https://github.com/ssTtop/qa-api-testing-portfolio">See the project →</a>
-          <a href="https://github.com/ssTtop/qa-api-testing-portfolio/blob/main/docs/bug-reports.md">Bug reports →</a>
-          <a href="https://github.com/ssTtop/qa-api-testing-portfolio/blob/main/docs/test-cases.csv">Test cases →</a>
+          <a href="https://github.com/ssTtop/qa-api-testing-portfolio">How I tested →</a>
+          <a href="https://github.com/ssTtop/qa-api-testing-portfolio/blob/main/docs/examples.md">Test case examples →</a>
         </div>
       </div>
     </article>

@@ -100,6 +100,7 @@
   .pill.pass { background: #173d2a; color: #6fe0a0; }
   .pill.fail { background: #45201c; color: #ff9b8f; }
   .pill.ci { background: #1c2c52; color: #9fb8ff; }
+  .qa-media .qa-title { margin: 0 0 10px; font-weight: 700; font-size: 15px; color: #fff; }
   .qa-media table { width: 100%; border-collapse: collapse; }
   .qa-media td { padding: 7px 6px; border-top: 1px solid #263047; vertical-align: top; }
   .qa-media td:first-child { color: #9fb8ff; font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
@@ -212,29 +213,34 @@
     <article class="card project">
       <div class="media qa-media">
         <div class="bar">
-          <span class="pill pass">11 passed</span>
-          <span class="pill fail">7 failed · 5 bugs</span>
-          <span class="pill ci">CI: GitHub Actions ✓</span>
+          <span class="pill ci">39 test cases</span>
+          <span class="pill pass">27 passed</span>
+          <span class="pill fail">12 failed · 10 bugs reported</span>
         </div>
+        <p class="qa-title">One test, from start to finish</p>
         <table>
-          <tr><td>BUG-01</td><td>Invalid credentials return 200 OK instead of 401</td><td class="sev">Major</td></tr>
-          <tr><td>BUG-02</td><td>Missing required fields cause 500 Internal Server Error</td><td class="sev">Major</td></tr>
-          <tr><td>BUG-03</td><td>Booking created with checkout before checkin</td><td class="sev">Major</td></tr>
-          <tr><td>BUG-04</td><td>Booking created with a negative total price</td><td class="sev">Major</td></tr>
-          <tr><td>BUG-05</td><td>201 Created returned where nothing is created</td><td class="sev minor">Minor</td></tr>
+          <tr><td>Question</td><td>What if a customer checks out with an empty cart?</td></tr>
+          <tr><td>Expected</td><td>The shop stops them</td></tr>
+          <tr><td>Actual</td><td>“Thank you for your order!” for $0.00</td></tr>
+          <tr><td>Result</td><td><b class="sev">Failed</b>, so I reported a bug with the steps, a screenshot and why it matters</td></tr>
         </table>
       </div>
       <div class="body">
         <span class="kicker">Software QA</span>
-        <h3>QA API Testing Portfolio</h3>
-        <p>A full API testing project on a public practice API, using the process from my QA
-          internship: test plan, 18 test cases, bug reports with steps to reproduce, and a
-          traceability matrix.</p>
-        <p>The same cases run manually in Postman and automatically with pytest on every push.</p>
-        <div class="stack"><span>Postman</span><span>pytest</span><span>requests</span><span>GitHub Actions</span></div>
+        <h3>QA Testing Portfolio</h3>
+        <p>I tested a practice online shop and a hotel booking system to find problems before
+          users do, in four ways:</p>
+        <ul>
+          <li><b>Functional:</b> click through each feature like a customer</li>
+          <li><b>End-to-end:</b> do a whole purchase, from login to order</li>
+          <li><b>API:</b> send good and bad data straight to the system</li>
+          <li><b>Unit:</b> check one small piece of code alone</li>
+        </ul>
+        <div class="stack"><span>Playwright</span><span>Postman</span><span>pytest</span><span>GitHub Actions</span></div>
         <div class="links">
-          <a href="https://github.com/ssTtop/qa-api-testing-portfolio">Repository →</a>
+          <a href="https://github.com/ssTtop/qa-api-testing-portfolio">See the project →</a>
           <a href="https://github.com/ssTtop/qa-api-testing-portfolio/blob/main/docs/bug-reports.md">Bug reports →</a>
+          <a href="https://github.com/ssTtop/qa-api-testing-portfolio/blob/main/docs/test-cases.csv">Test cases →</a>
         </div>
       </div>
     </article>
@@ -363,7 +369,7 @@
     <h2>Skills</h2>
     <div class="card">
       <dl class="skills">
-        <dt>Testing &amp; Process</dt><dd>Test case design, functional and end-to-end testing, UAT, SDLC, bug reporting, traceability</dd>
+        <dt>Testing &amp; Process</dt><dd>Test case design, functional and end-to-end testing, UAT, SDLC, bug reporting</dd>
         <dt>Testing tools</dt><dd>Postman, Swagger, pytest, GitHub Actions</dd>
         <dt>Languages</dt><dd>C++, C, Python, JavaScript, HTML/CSS, SQL</dd>
         <dt>Data &amp; Backend</dt><dd>pandas, scikit-learn, MongoDB, Node.js</dd>

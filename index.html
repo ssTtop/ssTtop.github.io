@@ -95,15 +95,7 @@
   .highlight { font-weight: 700; color: var(--ink); }
 
   .project .qa-media { background: #0f1424; color: #dbe3f5; padding: 22px; font-size: 13.5px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; }
-  .qa-media .bar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-  .qa-media .pill { padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12.5px; }
-  .pill.pass { background: #173d2a; color: #6fe0a0; }
-  .pill.fail { background: #45201c; color: #ff9b8f; }
-  .pill.ci { background: #1c2c52; color: #9fb8ff; }
-  .qa-media .qa-title { margin: 0 0 10px; font-weight: 700; font-size: 15px; color: #fff; }
-  .qa-media table { width: 100%; border-collapse: collapse; }
-  .qa-media td { padding: 7px 6px; border-top: 1px solid #263047; vertical-align: top; }
-  .qa-media td:first-child { color: #9fb8ff; font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .qa-media .qa-title { margin: 0 0 4px; font-weight: 700; font-size: 19px; color: #fff; }
   .sev { font-size: 11.5px; color: #ffb4a8; white-space: nowrap; }
   .sev.minor { color: #c9d2e6; }
 
@@ -136,6 +128,14 @@
     .skills dd { margin-bottom: 10px; }
     header.hero { padding: 48px 0 32px; }
   }
+    .qa-media .qa-sub { margin: 0 0 18px; color: #a9b4cc; font-size: 14px; }
+    .qa-steps { list-style: none; margin: 0; padding: 0; counter-reset: qa; display: grid; gap: 16px; }
+    .qa-steps li { counter-increment: qa; position: relative; margin: 0; padding-left: 44px; color: #c9d2e6; font-size: 14.5px; line-height: 1.5; }
+    .qa-steps li::before { content: counter(qa); position: absolute; left: 0; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: #2f5bea; color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+    .qa-steps b { display: block; color: #fff; font-size: 16px; }
+    .qa-steps .ok, .qa-steps .no { display: inline-block; padding: 1px 9px; border-radius: 99px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+    .qa-steps .ok { background: #12402c; color: #7ee2ae; }
+    .qa-steps .no { background: #4a1d26; color: #ffa3b1; }
 </style>
 </head>
 <body>
@@ -212,15 +212,14 @@
     <!-- QA -->
     <article class="card project">
       <div class="media qa-media">
-        <p class="qa-title">How I write a test case</p>
-        <table>
-          <tr><td>Test case</td><td>Importing a file that is not Excel is refused</td></tr>
-          <tr><td>Before</td><td>Logged in, on the import window</td></tr>
-          <tr><td>Steps</td><td>1. Click Import<br>2. Choose a PDF file<br>3. Click Confirm</td></tr>
-          <tr><td>Expected</td><td>The file is refused, a message says only .xlsx is allowed, and no record is created</td></tr>
-          <tr><td>Priority</td><td>High · Negative case</td></tr>
-          <tr><td>Result</td><td>Pass or Fail, with a screenshot</td></tr>
-        </table>
+        <p class="qa-title">How I test one button</p>
+        <p class="qa-sub">Example: a button that imports an Excel file</p>
+        <ol class="qa-steps">
+          <li><b>Use it the right way</b>I choose an Excel file. The data should appear.</li>
+          <li><b>Use it the wrong way</b>I choose a PDF instead. The system should say no and explain why.</li>
+          <li><b>Compare</b>Did it do what it should? <span class="ok">Yes = Pass</span> <span class="no">No = Fail</span></li>
+          <li><b>Report and test again</b>If it fails, I show the developer how to repeat the problem, then check the fix.</li>
+        </ol>
       </div>
       <div class="body">
         <span class="kicker">Software QA · Internship</span>
